@@ -9,6 +9,8 @@
   "model_features": 48,
   "true_event_rows": 3091,
   "stays_with_true_event": 48,
+  "stays_with_sustained_deterioration": 45,
+  "onset_definition": "event criteria met for 3 consecutive 5-min readings on clean vitals",
   "app_columns_missing": {
     "timeline": [],
     "episodes": []

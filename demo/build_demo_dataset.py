@@ -147,11 +147,20 @@ demo_c1 = (demo_c1.rename(columns={"event_now": "recorded_event_flag",
            .merge(truth, on=["patient_id", "timestamp"], how="left"))
 unmatched = int(demo_c1["event_now"].isna().sum())
 demo_c1[["event_now", "target"]] = demo_c1[["event_now", "target"]].fillna(0).astype(int)
+# Deterioration onset for timing evaluation: the first time the event criteria hold
+# for 3 consecutive 5-minute readings (15 min sustained) on the clean vitals. A single
+# borderline reading (e.g. SBP 89.7 once) is not counted as onset.
+SUSTAIN = 3
+demo_c1 = demo_c1.sort_values(["patient_id", "timestamp"]).reset_index(drop=True)
+_run = (demo_c1.groupby("patient_id")["event_now"]
+        .transform(lambda s: s[::-1].rolling(SUSTAIN, min_periods=SUSTAIN).min()[::-1])
+        .fillna(0).astype(int))
+demo_c1["sustained_event_start"] = _run
 log(f"Truth labels attached (unmatched aligned rows: {unmatched}); "
     f"true event rate {demo_c1['event_now'].mean():.3f}, "
     f"recorded-flag rate {demo_c1['recorded_event_flag'].mean():.3f}")
 
-exclude = {"patient_id", "timestamp", "event_now", "target",
+exclude = {"patient_id", "timestamp", "event_now", "target", "sustained_event_start",
            "recorded_event_flag", "recorded_target_flag"}
 feature_cols = [c for c in train_c1.columns
                 if c not in exclude and pd.api.types.is_numeric_dtype(train_c1[c])]
@@ -196,7 +205,7 @@ df = compute_bire_fi_score(df, risk_col="pred_proba", ibpip_col="ibpip_score",
 timeline = df.copy()  # every 5-minute row
 log("Episode timing / intelligence / tier (one row per alert episode) ...")
 df = evaluate_episode_timing(df, patient_col="patient_id", time_col="timestamp",
-                             episode_alert_col="episode_alert", event_col="event_now",
+                             episode_alert_col="episode_alert", event_col="sustained_event_start",
                              horizon_minutes=60)
 df = assign_episode_intelligence_type(df, timing_col="timing_category",
                                       output_col="episode_intelligence_type")
@@ -255,7 +264,7 @@ timeline["timestamp"] = pd.to_datetime(timeline["timestamp"])
 timeline = timeline.merge(messy_flags, on=["patient_id", "timestamp"], how="left")
 
 TIMELINE_COLS = (["patient_id", "timestamp"] + SIG +
-                 ["event_now", "target", "recorded_event_flag", "pred_proba", "risk_band",
+                 ["event_now", "sustained_event_start", "target", "recorded_event_flag", "pred_proba", "risk_band",
                   "bms_mode", "bms_threshold", "bms_alert", "ibpip_state", "ibpip_score",
                   "ibpip_n_abnormal_signals", "ibpip_override_reason", "final_ibpip_alert",
                   "gss_ve_override", "gss_ve_reason", "final_alert_with_velocity",
@@ -291,6 +300,8 @@ meta = {
     "model_features": len(feature_cols),
     "true_event_rows": int(timeline["event_now"].sum()),
     "stays_with_true_event": int(timeline.groupby("patient_id")["event_now"].max().sum()),
+    "stays_with_sustained_deterioration": int(timeline.groupby("patient_id")["sustained_event_start"].max().sum()),
+    "onset_definition": "event criteria met for 3 consecutive 5-min readings on clean vitals",
     "app_columns_missing": missing,
     "model_results": json.loads(results_df.to_json(orient="records")),
     "real_patient_data": False,

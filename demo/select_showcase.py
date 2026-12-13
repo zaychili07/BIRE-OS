@@ -13,25 +13,33 @@ ep = pd.read_parquet(DATA / "demo_episodes.parquet")
 pt = pd.read_csv(DATA / "demo_patients.csv")
 
 SHOWCASE = [
-    ("D00010", "Early catch", "ESCALATE 25 min before septic shock, with no noise alerts earlier in the stay."),
     ("D00148", "Early catch", "URGENT 25 min before respiratory failure in an ICU patient."),
-    ("D00139", "Catch through messy data", "URGENT 45 min before septic shock, while other alerts in the same stay were held back for incomplete evidence."),
-    ("D00135", "Re-escalation", "A multimorbid ICU patient flagged 60 min ahead; BIRE stepped down to MONITOR, then re-escalated."),
-    ("D00092", "False alarm suppressed", "A stable walk-in patient whose raw risk hit 0.99; both episodes were suppressed and no event followed."),
-    ("D00014", "Messy record, stayed quiet", "79% of rows carry data problems; one suppressed episode and no event."),
-    ("D00100", "Honest miss", "Hypotensive shock with no alert beforehand; BIRE only reached MONITOR after the event began."),
-    ("D00029", "Honest limitation: alert noise", "A stable inpatient with 9 WATCH episodes in 26 hours and no event."),
+    ("D00032", "Early catch", "ESCALATE 55 min before a mixed deterioration in the ICU."),
+    ("D00139", "Catch through messy data", "The first alert was suppressed for incomplete evidence; URGENT 55 min before septic shock."),
+    ("D00126", "Ward catch in a noisy record", "22 hours on a ward with 68% of rows carrying data problems; URGENT 20 min before respiratory failure."),
+    ("D00092", "False alarm suppressed", "A stable walk-in patient whose raw risk hit 0.99; both episodes were suppressed and no deterioration followed."),
+    ("D00014", "Messy record, stayed quiet", "79% of rows carry data problems; one suppressed episode and no deterioration."),
+    ("D00100", "Arrived unstable", "Already deteriorating 10 minutes into the record, so there was nothing to predict; BIRE goes straight to MONITOR."),
+    ("D00010", "Honest limitation: tier locked at episode start",
+     "A WATCH episode opened at 3.5 h and stayed open. Risk sat near 1.0 in the hour before septic shock at 9.6 h, but BIRE fixes the tier when an episode opens, so it never upgraded."),
+    ("D00029", "Honest limitation: alert noise", "A stable inpatient with 9 WATCH episodes in 26 hours and no deterioration."),
 ]
 show = pd.DataFrame(SHOWCASE, columns=["patient_id", "role", "story"]).merge(pt, on="patient_id")
 show.to_csv(DATA / "demo_showcase.csv", index=False)
 
 HIGH = ["ESCALATE", "URGENT", "RE-ESCALATE", "MONITOR"]
-stay_event = tl.groupby("patient_id")["event_now"].max()
+stay_event = tl.groupby("patient_id")["sustained_event_start"].max()
 ep["stay_event"] = ep["patient_id"].map(stay_event)
 high = ep[ep["bire_final_tier"].isin(HIGH)]
 pred = ep[ep["timing_category"] == "true_predictive_episode"]
 noevent = ep[ep["stay_event"] == 0]
+onset = tl[tl["sustained_event_start"] == 1].groupby("patient_id")["timestamp"].min()
+w = tl.join(tl["patient_id"].map(onset).rename("onset"))
+last_hour = w[(w["timestamp"] < w["onset"]) & (w["timestamp"] >= w["onset"] - pd.Timedelta("60min"))]
+active_before = int(last_hour.groupby("patient_id")["alert_episode_active"].any().sum())
 metrics = {
+    "onset_definition": "event criteria met for 3 consecutive 5-minute readings on the clean vitals",
+    "event_stays_with_alert_active_last_hour": active_before,
     "stays": int(stay_event.size),
     "stays_with_event": int(stay_event.sum()),
     "episodes": int(len(ep)),

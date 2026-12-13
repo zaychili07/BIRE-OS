@@ -1,13 +1,15 @@
 {
+  "onset_definition": "event criteria met for 3 consecutive 5-minute readings on the clean vitals",
+  "event_stays_with_alert_active_last_hour": 44,
   "stays": 150,
-  "stays_with_event": 48,
+  "stays_with_event": 45,
   "episodes": 544,
-  "high_tier_episodes": 18,
+  "high_tier_episodes": 6,
   "high_tier_on_event_stays_pct": 100.0,
-  "event_stays_reaching_high_tier": 13,
-  "event_stays_with_alert_within_60min_before": 12,
-  "median_lead_min_within_60": 45.0,
-  "no_event_stays_with_any_episode": 102,
-  "no_event_episodes_suppressed_pct": 21.5,
+  "event_stays_reaching_high_tier": 6,
+  "event_stays_with_alert_within_60min_before": 6,
+  "median_lead_min_within_60": 55.0,
+  "no_event_stays_with_any_episode": 105,
+  "no_event_episodes_suppressed_pct": 21.6,
   "row_alert_to_episode_reduction_pct": 95.2
 }
