@@ -1,0 +1,9 @@
+{
+  "candidate_id": "BIRE-CH70-FR-DEV-c9c100b95711-e476ff584b",
+  "execution_authorized": false,
+  "parent_run_id": "PSSRUN-20260810T071518Z-25911a411f",
+  "payload_sha256sums_sha256": "d29c6ab0fbc59b6eaef3c3e94de5854dada168f057c2d0dae80d516c1a457be3",
+  "publication_receipt_version": "BIRE_CH70_STAGE_PUBLICATION_V1",
+  "publication_state": "COMPLETE_ONLY_IF_ALL_LISTED_BYTES_MATCH",
+  "stage_id": "BIRE-CH70-BIL-STAGE-c2970ad54c25b995"
+}

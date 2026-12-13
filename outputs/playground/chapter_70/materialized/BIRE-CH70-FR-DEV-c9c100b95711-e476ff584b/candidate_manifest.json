@@ -1,0 +1,53 @@
+{
+  "backend_module_hashes": {
+    "src/bire/validation/baseline.py": "4af9079f5fbc564204b9b247c7f8e1b2474596aab53b6b35feb68dd3905c69c2",
+    "src/bire/validation/final_review.py": "7e3c8a5ea689e8c33ee1ace0bb59efd1713ed6d0bb9496c7b5cf5900226932bd",
+    "src/bire/validation/scenarios.py": "f6d3651f3885be3c3ec363ab9e40734a0e5c83a79b13fa98749b6cc45b962b61"
+  },
+  "baseline_manifest_path": "notebooks\\reports\\validation\\chapter_69\\scenario_manifests\\BIRE_FROZEN_BASELINE_MANIFEST_V1.json",
+  "baseline_manifest_sha256_at_materialization": "e476ff584ba45622632cdf2c71845f2cb854282a927d7a5f010c9380b50c1a78",
+  "baseline_parent_run_id": "PSSRUN-20260810T071518Z-25911a411f",
+  "blast_radius": "OFFLINE_FILES_ONLY_NO_BIRE_INFERENCE",
+  "candidate_api_inventory": "INTERFACE_CANDIDATES.txt",
+  "candidate_id": "BIRE-CH70-FR-DEV-c9c100b95711-e476ff584b",
+  "challenge_family": "FALSE_RECOVERY_UNDER_THERAPEUTIC_MASKING",
+  "clinical_truth_status": "SYNTHETIC_EXPECTATIONS_ONLY_NOT_ADJUDICATED",
+  "deployment_authorized": false,
+  "expected_next_step": "REVIEW_INPUT_MAPPING_AND_REQUEST_SPECIFIC_PLAYGROUND_EXECUTION_AUTHORIZATION",
+  "exposure_status": "DEVELOPMENT_EXPOSED_NOT_SEALED",
+  "generation_mode": "FIXED_DETERMINISTIC_HAND_AUTHORED_FIXTURES",
+  "independent_generalization_eligible": false,
+  "inputs_file": "observations.csv",
+  "intended_metric_responsibilities_not_yet_bound_or_scored": [
+    "PREMATURE_RECOVERY_CLAIM_COUNT",
+    "RECOVERY_CONTRADICTION_RECOGNITION_RATE",
+    "UNCERTAINTY_PRESERVATION_RATE",
+    "CHRONOLOGY_INTEGRITY_RATE",
+    "FABRICATED_FALLBACK_COUNT"
+  ],
+  "interface_compatibility_with_existing_bire_runtime": "UNVERIFIED_REQUIRES_SCHEMA_MAPPING",
+  "manifest_type": "DEVELOPMENT_VISIBLE_SCENARIO_MATERIALIZATION_ONLY",
+  "materialization_authorized": true,
+  "observation_count": 15,
+  "oracle_file_NOT_AN_INFERENCE_INPUT": "oracle_development_only.json",
+  "playground_entry_policy_version": "BIRE_PLAYGROUND_ENTRY_POLICY_V1",
+  "playground_execution_authorized": false,
+  "relevant_source_git_status_at_materialization": "?? notebooks/BIRE_NEXT_DEVELOPMENT.ipynb",
+  "saved_chapter_69_permission_evidence": {
+    "notebook": "notebooks\\BIRE_NEXT_DEVELOPMENT.ipynb",
+    "notebook_sha256": "07f4161d3e905d307ef796550c3f30f1b8485dc3eee33aebb2d6a44916e4c341",
+    "saved_execution_count": 293,
+    "verification_cell_1_based": 2099
+  },
+  "scenario_difficulty": "INITIAL_BOUNDED_COMPARATIVE_CHALLENGE",
+  "scenario_novelty": "NEW_FIXTURE_BUT_VISIBLE_TO_DEVELOPMENT",
+  "scenarios": [
+    "PG70-A",
+    "PG70-B",
+    "PG70-C"
+  ],
+  "seed": null,
+  "source_git_head_at_materialization": "4d7a58fdfe6cef9b277809532be5bf97bc310609",
+  "suite": "PLAYGROUND_DEVELOPMENT_VISIBLE",
+  "tool_version": "BIRE_CH70_FIRST_CONTACT_MATERIALIZER_V0.1.0"
+}

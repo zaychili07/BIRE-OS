@@ -1,0 +1,18 @@
+BIRE Chapter 70 — STATIC INTERFACE CANDIDATES / NOT AUTHORIZED CALLS
+Names and argument names from AST only. Runtime schema compatibility NOT established.
+Never call Chapter 69 frozen-baseline writer to create Chapter 70 scenarios.
+
+src/bire/validation/baseline.py:208: build_bire_preplayground_baseline_run_manifest(framework_adoption_contract_df, reproducibility_contract_df, materialization_contract_df, scenario_manifest_df, scenario_manifest_write_record_df, benchmark_suite_registry_df, metric_profile_df, metric_acceptance_contract_df, repository_root, planned_output_root, system_version, governance_policy_version, nid_policy_version, random_seed_set, configuration_artifacts, model_artifacts, input_artifacts)
+src/bire/validation/baseline.py:677: write_bire_preplayground_baseline_run_manifest(run_manifest_df, output_root)
+src/bire/validation/baseline.py:782: build_bire_preplayground_baseline_execution_gate(run_manifest_df, run_manifest_write_record_df, scenario_manifest_write_record_df, materialization_contract_df, metric_acceptance_contract_df)
+src/bire/validation/benchmarks.py:968: build_bire_scenario_isolation_policy()
+src/bire/validation/benchmarks.py:1012: build_bire_scenario_manifest_schema()
+src/bire/validation/benchmarks.py:1051: build_bire_benchmark_scenario_isolation_contract(framework_adoption_contract_df, reproducibility_contract_df, benchmark_suite_registry_df, scenario_isolation_policy_df, scenario_manifest_schema_df)
+src/bire/validation/manifest.py:742: build_pss_evaluation_run_manifest_schema()
+src/bire/validation/manifest.py:1028: build_bire_evaluation_run_manifest(framework_adoption_contract_df, system_version, run_type, lifecycle_phase, deployment_state, benchmark_suite, benchmark_suite_version, scenario_manifest_id, scenario_manifest_version, scenario_manifest_path, difficulty_profile_version, novelty_profile_version, metric_definition_version, governance_policy_version, nid_policy_version, random_seeds, planned_output_root, repository_root, configuration_paths, model_artifact_paths, input_artifact_paths, comparison_baseline_run_id, parent_run_id, run_notes, run_id)
+src/bire/validation/manifest.py:1386: write_bire_evaluation_run_manifest(manifest_df, output_path)
+src/bire/validation/scenarios.py:570: _scenario_selection_mask(frame, selection_rule_id)
+src/bire/validation/scenarios.py:755: build_bire_frozen_baseline_scenario_catalog(metric_registry_df)
+src/bire/validation/scenarios.py:890: materialize_bire_frozen_baseline_scenario_manifest(scenario_catalog_df, canonical_df, ordering_contract_df, episode_df, recurrence_df)
+src/bire/validation/scenarios.py:1407: build_bire_frozen_baseline_materialization_contract(scenario_manifest_df, metric_acceptance_contract_df)
+src/bire/validation/scenarios.py:1672: write_bire_frozen_baseline_scenario_manifest(scenario_manifest_df, output_path)
