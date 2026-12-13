@@ -1,0 +1,33 @@
+{
+  "bire_version": "3.0.0 (bire-next)",
+  "train_stays": 500,
+  "demo_stays": 150,
+  "train_seed": 42,
+  "demo_seed": 2027,
+  "timeline_rows": 27648,
+  "episodes": 544,
+  "model_features": 48,
+  "true_event_rows": 3091,
+  "stays_with_true_event": 48,
+  "app_columns_missing": {
+    "timeline": [],
+    "episodes": []
+  },
+  "model_results": [
+    {
+      "split": "val",
+      "n_rows": 20484,
+      "positive_rate": 0.133518844,
+      "roc_auc": 0.9910708773,
+      "pr_auc": 0.9626263656
+    },
+    {
+      "split": "test",
+      "n_rows": 27648,
+      "positive_rate": 0.1405164931,
+      "roc_auc": 0.9646975217,
+      "pr_auc": 0.8890532966
+    }
+  ],
+  "real_patient_data": false
+}

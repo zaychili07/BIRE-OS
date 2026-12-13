@@ -1,0 +1,9 @@
+patient_id,role,story,care_mode,deterioration_mode,is_deteriorating,deterioration_start_step,event_anchor_step,age,sex,condition_profile
+D00010,Early catch,"ESCALATE 25 min before septic shock, with no noise alerts earlier in the stay.",icu,septic_shock,0,99.0,129.0,53,F,arrhythmia_hemodynamic_instability
+D00148,Early catch,URGENT 25 min before respiratory failure in an ICU patient.,icu,respiratory_failure,0,69.0,98.0,70,F,sepsis_recovery_risk
+D00139,Catch through messy data,"URGENT 45 min before septic shock, while other alerts in the same stay were held back for incomplete evidence.",icu,septic_shock,0,64.0,88.0,78,M,sepsis_recovery_risk
+D00135,Re-escalation,"A multimorbid ICU patient flagged 60 min ahead; BIRE stepped down to MONITOR, then re-escalated.",icu,mixed_deterioration,0,137.0,167.0,81,F,chronic_multimorbidity
+D00092,False alarm suppressed,A stable walk-in patient whose raw risk hit 0.99; both episodes were suppressed and no event followed.,walk_in,stable,0,,,71,M,complex_pancreatitis_icu_complication
+D00014,"Messy record, stayed quiet",79% of rows carry data problems; one suppressed episode and no event.,er,stable,0,,,41,F,sepsis_recovery_risk
+D00100,Honest miss,Hypotensive shock with no alert beforehand; BIRE only reached MONITOR after the event began.,icu,hypotensive_shock,0,50.0,77.0,72,F,recurrent_deterioration_pattern
+D00029,Honest limitation: alert noise,A stable inpatient with 9 WATCH episodes in 26 hours and no event.,inpatient,stable,0,,,84,F,chronic_multimorbidity
